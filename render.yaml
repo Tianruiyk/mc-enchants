@@ -2,14 +2,7 @@ services:
   - type: web
     name: mc-enchants
     runtime: node
-    plan: starter # always-on, no cold starts; "free" also works but sleeps after 15 min idle
+    plan: free # sleeps after 15 min idle; upgrade to starter for always-on + add a disk for persistent votes
     buildCommand: npm ci && npm run build
     startCommand: npm start
     healthCheckPath: /healthz
-    envVars:
-      - key: DATA_DIR
-        value: /var/data
-    disk:
-      name: mc-enchants-data
-      mountPath: /var/data
-      sizeGB: 1
