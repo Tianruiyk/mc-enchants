@@ -24,9 +24,10 @@ export default function EnchantSection({ cats, data, liked, onLike }) {
         <p className="text-center text-fog max-w-2xl mx-auto leading-[1.7] mb-10">Every enchantment in Minecraft: Java Edition 26.2, on the gear it belongs to — including Lunge for the new spear. Click a category or search by name — and hover any card for its in-game tooltip.</p>
 
         <div className="flex flex-col gap-4 mb-10">
-          <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Filter by category">
+          <div className="no-scrollbar flex gap-2 overflow-x-auto -mx-5 px-5 pb-1 md:mx-0 md:px-0 md:flex-wrap md:justify-center md:overflow-visible"
+            role="group" aria-label="Filter by category">
             {tabs.map(([k, label]) => (
-              <button key={k} className="tab px-4 py-2 text-[12px] font-bold uppercase tracking-[0.06em]"
+              <button key={k} className="tab shrink-0 whitespace-nowrap px-4 py-2 text-[12px] font-bold uppercase tracking-[0.06em]"
                 aria-pressed={k === activeCat} onClick={() => setActiveCat(k)}>{label}</button>
             ))}
           </div>

@@ -4,6 +4,25 @@
 
   html { scroll-behavior: smooth; }
   body { background: #161616; }
+  /* the sticky header would hide section tops when jumping via anchor links */
+  section[id], main[id] { scroll-margin-top: 72px; }
+
+  /* never allow accidental horizontal scroll on small screens */
+  html, body { overflow-x: clip; }
+
+  /* no tap-flash on cards/buttons; keep taps snappy on iOS */
+  * { -webkit-tap-highlight-color: transparent; }
+
+  /* Touch devices (iPhones etc.): hover doesn't exist, so the hover-only UI
+     must not hide content — descriptions always visible, tooltip disabled */
+  @media (hover: none) {
+    .ecard .e-desc { opacity: 1; transform: none; }
+    .mc-tip { display: none; }
+  }
+
+  /* horizontally scrollable rows (category tabs on mobile) without a visible bar */
+  .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
   ::selection { background: #3c8527; color: #fff; }
 
   .top-bg {
