@@ -7,17 +7,24 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "tailwindcss -c tailwind.config.js -i tailwind.css -o public/css/tw.css --minify",
+    "build": "vite build",
     "start": "node server/index.js",
-    "dev": "npm run build && node server/index.js"
+    "dev": "concurrently -n api,web -c blue,green \"node server/index.js\" \"vite\""
   },
   "dependencies": {
     "better-sqlite3": "^11.10.0",
     "compression": "^1.7.5",
     "express": "^4.21.2",
-    "express-rate-limit": "^7.5.0"
+    "express-rate-limit": "^7.5.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
   },
   "devDependencies": {
-    "tailwindcss": "^3.4.17"
+    "@vitejs/plugin-react": "^6.0.3",
+    "autoprefixer": "^10.5.4",
+    "concurrently": "^10.0.3",
+    "postcss": "^8.5.19",
+    "tailwindcss": "^3.4.17",
+    "vite": "^8.1.5"
   }
 }

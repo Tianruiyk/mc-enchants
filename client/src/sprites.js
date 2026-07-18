@@ -602,33 +602,6 @@ function spriteSVG(name, size) {
   });
   return `<svg class="px item-svg" width="${px}" height="${px}" viewBox="${box.join(' ')}" aria-hidden="true">${rects}</svg>`;
 }
-
-// mount static sprites
-document.querySelectorAll('[data-sprite]').forEach(el => {
-  el.innerHTML = spriteSVG(el.dataset.sprite, Number(el.dataset.size ?? 84));
-});
-document.getElementById('bigBook').innerHTML = spriteSVG('book', 270);
-
-// favicon: rebuilt from the isometric grass block sprite
-{
-  const g = SPRITES.grass;
-  let rects = '';
-  g.rows.forEach((row, y) => {
-    let x = 0;
-    while (x < row.length) {
-      const ch = row[x];
-      if (ch === '.' || !g.pal[ch]) { x++; continue; }
-      let w = 1;
-      while (x + w < row.length && row[x + w] === ch) w++;
-      rects += `<rect x="${x}" y="${y}" width="${w}" height="1" fill="${g.pal[ch]}"/>`;
-      x += w;
-    }
-  });
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">${rects}</svg>`;
-  document.querySelector('link[rel="icon"]').href = 'data:image/svg+xml,' + encodeURIComponent(svg);
-}
-
-// ================= Theme toggle (pixel sun / moon) =================
 const SUN_ICON = `<svg class="px" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
   <rect x="7" y="0" width="2" height="3" fill="#f5d95c"/><rect x="7" y="13" width="2" height="3" fill="#f5d95c"/>
   <rect x="0" y="7" width="3" height="2" fill="#f5d95c"/><rect x="13" y="7" width="3" height="2" fill="#f5d95c"/>
@@ -643,16 +616,4 @@ const MOON_ICON = `<svg class="px" width="18" height="18" viewBox="0 0 16 16" ar
   <rect x="12" y="5" width="2" height="2" fill="#e8eefb"/>
 </svg>`;
 
-const themeBtn = document.getElementById('themeToggle');
-function paintThemeBtn() {
-  const light = document.documentElement.classList.contains('light');
-  themeBtn.innerHTML = light ? MOON_ICON : SUN_ICON;
-  themeBtn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
-}
-themeBtn.addEventListener('click', () => {
-  const light = document.documentElement.classList.toggle('light');
-  localStorage.setItem('mc-theme', light ? 'light' : 'dark');
-  paintThemeBtn();
-});
-paintThemeBtn();
-
+export { SPRITES, spriteSVG, SUN_ICON, MOON_ICON };

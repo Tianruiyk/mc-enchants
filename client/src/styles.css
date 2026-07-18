@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+  html { scroll-behavior: smooth; }
+  body { background: #161616; }
+  ::selection { background: #3c8527; color: #fff; }
+
+  .top-bg {
+    background:
+      radial-gradient(1000px 380px at 70% -10%, rgba(156, 89, 209, 0.10), transparent 62%),
+      radial-gradient(800px 320px at 15% -8%, rgba(52, 94, 195, 0.09), transparent 60%),
+      #161616;
+  }
+  .book-bg {
+    background:
+      radial-gradient(900px 420px at 50% 45%, rgba(156, 89, 209, 0.16), transparent 62%),
+      radial-gradient(700px 380px at 15% 90%, rgba(52, 94, 195, 0.12), transparent 60%),
+      #121212;
+  }
+  .grain { position: relative; }
+  .grain::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .heading-px {
+    font-family: 'Silkscreen', monospace;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.45);
+  }
+
+  .btn-mc {
+    border: 2px solid #3c8527;
+    color: #fff;
+    background: rgba(60, 133, 39, 0.08);
+    transition: background-color 150ms ease, transform 150ms cubic-bezier(.2,1.4,.4,1);
+  }
+  .btn-mc:hover { background: #3c8527; }
+  .btn-mc:active { transform: translateY(1px); }
+  .btn-mc:focus-visible, .tab:focus-visible, a:focus-visible, input:focus-visible {
+    outline: 2px solid #5fd75f; outline-offset: 2px;
+  }
+
+  .tab {
+    border: 2px solid #3a3a38;
+    color: #b1b1b1;
+    transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+  }
+  .tab:hover { border-color: #5b5b58; color: #fff; }
+  .tab[aria-pressed="true"] { border-color: #3c8527; background: rgba(60,133,39,0.16); color: #fff; }
+
+  .ecard { background: #1e1e1f; border: 2px solid #2c2c2b; transition: transform 160ms cubic-bezier(.2,1.2,.4,1), border-color 160ms ease; }
+  .ecard:hover { transform: translateY(-3px); border-color: #4a4a47; }
+  .ecard:hover .glint { opacity: 1; }
+  .ecard:hover .aura { animation-duration: 1.6s; }
+  .ecard:hover .mc-tip { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+
+  /* Inventory-slot art area */
+  .slot {
+    background:
+      radial-gradient(120% 90% at 50% 8%, var(--tint, rgba(156,89,209,0.24)), transparent 70%),
+      #101010;
+    border-top: 2px solid #060606;
+    border-left: 2px solid #060606;
+    border-right: 2px solid #3f3f3f;
+    border-bottom: 2px solid #3f3f3f;
+    box-shadow: inset 0 0 26px rgba(0,0,0,0.55);
+    overflow: hidden;
+  }
+
+  /* Enchanted item: purple glow like the in-game glint */
+  .item-svg { filter: drop-shadow(0 0 9px rgba(167,103,224,0.55)) drop-shadow(0 4px 10px rgba(0,0,0,0.6)); }
+
+  /* Pulsing enchant aura behind items */
+  .aura {
+    position: absolute; inset: 8%;
+    background: radial-gradient(closest-side, rgba(167,103,224,0.34), rgba(167,103,224,0.10) 55%, transparent 72%);
+    animation: aura-pulse 3.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes aura-pulse {
+    0%, 100% { opacity: 0.55; transform: scale(0.92); }
+    50% { opacity: 1; transform: scale(1.06); }
+  }
+
+  /* Glint sweep — always faintly on, stronger on hover (like the moving purple sheen in-game) */
+  .glint {
+    opacity: 0.45; transition: opacity 250ms ease;
+    background: linear-gradient(115deg, transparent 30%, rgba(199,146,255,0.32) 46%, rgba(255,255,255,0.20) 50%, rgba(199,146,255,0.32) 54%, transparent 70%);
+    background-size: 250% 250%;
+    animation: glint-sweep 2.6s linear infinite;
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+  @keyframes glint-sweep {
+    0% { background-position: 120% 120%; }
+    100% { background-position: -40% -40%; }
+  }
+
+  /* Twinkling enchant sparkles */
+  .spark {
+    position: absolute; width: 4px; height: 4px; background: #c792ff;
+    animation: twinkle 2.8s ease-in-out infinite;
+    opacity: 0;
+  }
+  .spark.s-white { background: #eadcff; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.4); }
+    45% { opacity: 1; transform: scale(1); }
+    60% { opacity: 0.6; transform: scale(0.8); }
+  }
+
+  /* In-game tooltip (matches the Diamond Sword screenshot) */
+  .mc-tip {
+    position: absolute; left: 50%; bottom: calc(100% + 8px);
+    transform: translate(-50%, 4px);
+    opacity: 0; pointer-events: none;
+    transition: opacity 140ms ease, transform 140ms ease;
+    width: max-content; max-width: 260px;
+    background: rgba(16, 0, 16, 0.96);
+    border: 2px solid #2d0a63;
+    box-shadow: 0 0 0 2px rgba(16,0,16,0.96), 0 10px 24px rgba(0,0,0,0.6);
+    font-family: 'VT323', monospace;
+    font-size: 19px; line-height: 1.15;
+    padding: 8px 10px;
+    z-index: 30;
+  }
+  .mc-tip .t-name { color: #55ffff; }
+  .mc-tip .t-gray { color: #aaaaaa; }
+  .mc-tip .t-dark { color: #555555; }
+  .mc-tip .t-gold { color: #ffaa00; }
+  .mc-tip .t-red  { color: #ff5555; }
+  .mc-tip .t-blue { color: #7a7aff; }
+  /* card description fades in after hovering 1.2s */
+  .ecard .e-desc { opacity: 0; transform: translateY(4px); transition: opacity 300ms ease, transform 300ms ease; }
+  .ecard.desc-show .e-desc { opacity: 1; transform: translateY(0); }
+
+  /* full details revealed after hovering 1.8s */
+  .mc-tip .t-more { display: none; margin-top: 6px; padding-top: 6px; border-top: 1px solid #2d0a63; }
+  .ecard.tip-full .mc-tip { max-width: 300px; }
+  .ecard.tip-full .mc-tip .t-more { display: block; }
+  .ecard.tip-full .mc-tip .tip-hint { display: none; }
+
+  .floaty { animation: floaty 5s ease-in-out infinite; }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+  .rune { position: absolute; font-family: 'VT323', monospace; color: rgba(199,146,255,0.55); animation: rune-rise 7s linear infinite; opacity: 0; }
+  @keyframes rune-rise {
+    0% { transform: translateY(22px); opacity: 0; }
+    18% { opacity: 1; }
+    78% { opacity: 0.85; }
+    100% { transform: translateY(-72px); opacity: 0; }
+  }
+
+  /* Big soft glow ring for the book showcase */
+  .glow-ring {
+    position: absolute; inset: -18%;
+    background: radial-gradient(closest-side, rgba(167,103,224,0.42), rgba(94,54,150,0.16) 55%, transparent 75%);
+    animation: aura-pulse 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .badge { font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.04em; }
+
+  .order-row { border-bottom: 1px solid #2c2c2b; }
+  .order-row:last-child { border-bottom: 0; }
+  .lvl-chip { font-family: 'Silkscreen', monospace; background: #101010; border: 2px solid #2d0a63; color: #c792ff; }
+
+  .nav-link { transition: color 140ms ease; }
+  .nav-link:hover { color: #5fd75f; }
+
+  svg.px { shape-rendering: crispEdges; }
+
+  /* Theme toggle button */
+  .theme-btn {
+    border: 2px solid #3a3a38;
+    padding: 7px 9px;
+    line-height: 0;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+  .theme-btn:hover { border-color: #5b5b58; }
+  .theme-btn:focus-visible { outline: 2px solid #5fd75f; outline-offset: 2px; }
+
+  body, header, footer, .ecard, .tab, .theme-btn, #search {
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+
+  /* ============ LIGHT MODE — classic inventory-GUI grays on parchment ============ */
+  html.light body { background: #efece3; color: #1e1e1f; }
+  html.light .top-bg {
+    background:
+      radial-gradient(1000px 380px at 70% -10%, rgba(156, 89, 209, 0.10), transparent 62%),
+      radial-gradient(800px 320px at 15% -8%, rgba(60, 133, 39, 0.08), transparent 60%),
+      #efece3;
+  }
+  html.light .book-bg {
+    background:
+      radial-gradient(900px 420px at 50% 45%, rgba(156, 89, 209, 0.14), transparent 62%),
+      radial-gradient(700px 380px at 15% 90%, rgba(60, 133, 39, 0.08), transparent 60%),
+      #e7e3d6;
+  }
+  html.light header { background: rgba(250, 248, 242, 0.95); border-bottom-color: #d8d4c8; }
+  html.light footer { background: #e3dfd2; }
+  html.light .nav-link { color: #1e1e1f; }
+  html.light .nav-link:hover { color: #2e7a1f; }
+  html.light .heading-px { text-shadow: 0 2px 0 rgba(0,0,0,0.10); }
+  html.light .btn-mc { color: #1e1e1f; background: rgba(60,133,39,0.06); }
+  html.light .btn-mc:hover { background: #3c8527; color: #fff; }
+  html.light .tab { border-color: #d0ccc0; color: #5b5b56; }
+  html.light .tab:hover { border-color: #8a867a; color: #1e1e1f; }
+  html.light .tab[aria-pressed="true"] { border-color: #3c8527; background: rgba(60,133,39,0.12); color: #1e1e1f; }
+  html.light #search { background: #ffffff; color: #1e1e1f; border-color: #d0ccc0; }
+  html.light #search::placeholder { color: #8a867a; }
+  html.light .ecard { background: #faf8f2; border-color: #e0dccf; }
+  html.light .ecard:hover { border-color: #c4bfae; }
+  html.light .order-row { border-bottom-color: #e6e2d4; }
+  html.light .border-line, html.light .border-2.border-line { border-color: #d0ccc0; }
+  html.light [class*="text-fog"] { color: #5b5b56; }
+  html.light [class*="text-grassbright"] { color: #2e7a1f; }
+  html.light [class*="text-gilded"] { color: #9a7514; }
+  html.light [class*="border-line/60"] { border-color: #dcd8ca; }
+  html.light .theme-btn { border-color: #d0ccc0; }
+  html.light .theme-btn:hover { border-color: #8a867a; }
+  /* the item slot flips to the classic light GUI: gray well with beveled edges */
+  html.light .slot {
+    background:
+      radial-gradient(120% 90% at 50% 8%, var(--tint, rgba(156,89,209,0.24)), transparent 70%),
+      #8b8b8b;
+    border-top-color: #373737;
+    border-left-color: #373737;
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+    box-shadow: inset 0 0 22px rgba(0,0,0,0.22);
+  }
+  html.light .aura {
+    background: radial-gradient(closest-side, rgba(120,40,190,0.30), rgba(120,40,190,0.10) 55%, transparent 72%);
+  }
+  html.light .rune { color: rgba(110, 50, 180, 0.55); }
+  html.light .slot .badge:not(:empty) { background: rgba(16, 0, 16, 0.66); padding: 2px 5px; }
+  html.light .slot [class*="text-gilded"] { color: #f5d95c; }
+  html.light .slot .text-\[\#ff5555\] { color: #ff5555; }
+  html.light .glow-ring {
+    background: radial-gradient(closest-side, rgba(140,70,210,0.30), rgba(140,70,210,0.12) 55%, transparent 75%);
+  }

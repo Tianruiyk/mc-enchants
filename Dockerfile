@@ -1,10 +1,10 @@
-# Build stage — compiles Tailwind CSS
+# Build stage — compiles the React frontend (Vite + Tailwind)
 FROM node:20-slim AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
-COPY tailwind.config.js tailwind.css ./
-COPY public ./public
+COPY vite.config.js tailwind.config.js postcss.config.js ./
+COPY client ./client
 RUN npm run build
 
 # Runtime stage — production deps only

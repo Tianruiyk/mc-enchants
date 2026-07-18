@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft Enchants</title>
+<meta name="description" content="Every Minecraft: Java Edition enchantment in one place — all 43, updated for Java 26.2 (Chaos Cubed), plus the optimal anvil combine order.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23161616'/%3E%3Crect x='2' y='1' width='12' height='5' fill='%237fb238'/%3E%3Crect x='2' y='6' width='12' height='9' fill='%23795c3a'/%3E%3Crect x='4' y='8' width='2' height='2' fill='%23593d29'/%3E%3Crect x='9' y='11' width='2' height='2' fill='%23966c4a'/%3E%3Crect x='6' y='6' width='2' height='1' fill='%23593d29'/%3E%3C/svg%3E">
+<script>
+// apply saved theme (or ?theme= override) before first paint to avoid a flash
+{
+  const urlTheme = new URLSearchParams(location.search).get('theme');
+  const theme = urlTheme ?? localStorage.getItem('mc-theme');
+  if (theme === 'light') document.documentElement.classList.add('light');
+}
+// always open at the top (video iframes can yank scroll on load, and browsers
+// restore stale scroll positions on reload)
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('load', () => {
+  if (!location.hash) window.scrollTo(0, 0);
+});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body class="font-sans text-white antialiased">
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
