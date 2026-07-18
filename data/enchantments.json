@@ -1,0 +1,784 @@
+{
+  "categories": {
+    "armor": {
+      "label": "Armor",
+      "tint": "rgba(63,142,150,0.30)"
+    },
+    "sword": {
+      "label": "Sword",
+      "tint": "rgba(199,74,59,0.30)"
+    },
+    "spear": {
+      "label": "Spear",
+      "tint": "rgba(186,95,52,0.30)"
+    },
+    "mace": {
+      "label": "Mace",
+      "tint": "rgba(222,177,45,0.26)"
+    },
+    "tools": {
+      "label": "Tools",
+      "tint": "rgba(127,178,56,0.28)"
+    },
+    "bow": {
+      "label": "Bow",
+      "tint": "rgba(156,89,209,0.30)"
+    },
+    "crossbow": {
+      "label": "Crossbow",
+      "tint": "rgba(146,116,86,0.32)"
+    },
+    "trident": {
+      "label": "Trident",
+      "tint": "rgba(52,94,195,0.32)"
+    },
+    "fishing": {
+      "label": "Fishing Rod",
+      "tint": "rgba(85,255,255,0.18)"
+    },
+    "universal": {
+      "label": "Universal",
+      "tint": "rgba(199,146,255,0.26)"
+    }
+  },
+  "enchantments": [
+    {
+      "slug": "protection",
+      "name": "Protection",
+      "maxLevel": 4,
+      "category": "armor",
+      "items": "Any armor piece",
+      "description": "Reduces most types of damage by 4% per level.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "helmet",
+        "chestplate",
+        "leggings",
+        "boots"
+      ]
+    },
+    {
+      "slug": "fire_protection",
+      "name": "Fire Protection",
+      "maxLevel": 4,
+      "category": "armor",
+      "items": "Any armor piece",
+      "description": "Reduces fire damage and burn time. Mutually exclusive with other Protections.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "helmet",
+        "chestplate",
+        "leggings",
+        "boots"
+      ]
+    },
+    {
+      "slug": "blast_protection",
+      "name": "Blast Protection",
+      "maxLevel": 4,
+      "category": "armor",
+      "items": "Any armor piece",
+      "description": "Reduces explosion damage and knockback.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "helmet",
+        "chestplate",
+        "leggings",
+        "boots"
+      ]
+    },
+    {
+      "slug": "projectile_protection",
+      "name": "Projectile Protection",
+      "maxLevel": 4,
+      "category": "armor",
+      "items": "Any armor piece",
+      "description": "Reduces damage from arrows, tridents and fireballs.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "helmet",
+        "chestplate",
+        "leggings",
+        "boots"
+      ]
+    },
+    {
+      "slug": "feather_falling",
+      "name": "Feather Falling",
+      "maxLevel": 4,
+      "category": "armor",
+      "items": "Boots",
+      "description": "Reduces fall damage — up to 48% at level IV. Stacks with Protection.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "boots"
+      ]
+    },
+    {
+      "slug": "respiration",
+      "name": "Respiration",
+      "maxLevel": 3,
+      "category": "armor",
+      "items": "Helmet",
+      "description": "Extends underwater breathing by 15 seconds per level.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "helmet"
+      ]
+    },
+    {
+      "slug": "aqua_affinity",
+      "name": "Aqua Affinity",
+      "maxLevel": 1,
+      "category": "armor",
+      "items": "Helmet",
+      "description": "Removes the underwater mining speed penalty.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "helmet"
+      ]
+    },
+    {
+      "slug": "thorns",
+      "name": "Thorns",
+      "maxLevel": 3,
+      "category": "armor",
+      "items": "Any armor piece",
+      "description": "Chance to reflect damage back at attackers, at a durability cost.",
+      "source": "Table (chestplate), librarians",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "helmet",
+        "chestplate",
+        "leggings",
+        "boots"
+      ]
+    },
+    {
+      "slug": "depth_strider",
+      "name": "Depth Strider",
+      "maxLevel": 3,
+      "category": "armor",
+      "items": "Boots",
+      "description": "Move faster through water. Mutually exclusive with Frost Walker.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "boots"
+      ]
+    },
+    {
+      "slug": "frost_walker",
+      "name": "Frost Walker",
+      "maxLevel": 2,
+      "category": "armor",
+      "items": "Boots",
+      "description": "Freezes water beneath you into frosted ice as you walk.",
+      "source": "Loot chests, librarians",
+      "treasure": true,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "boots"
+      ]
+    },
+    {
+      "slug": "soul_speed",
+      "name": "Soul Speed",
+      "maxLevel": 3,
+      "category": "armor",
+      "items": "Boots",
+      "description": "Walk faster on soul sand and soul soil, at a durability cost.",
+      "source": "Bastion remnant loot & barters",
+      "treasure": true,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "boots"
+      ]
+    },
+    {
+      "slug": "swift_sneak",
+      "name": "Swift Sneak",
+      "maxLevel": 3,
+      "category": "armor",
+      "items": "Leggings",
+      "description": "Sneak up to 75% faster. Essential for ancient city raids.",
+      "source": "Ancient city chests only",
+      "treasure": true,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "leggings"
+      ]
+    },
+    {
+      "slug": "curse_of_binding",
+      "name": "Curse of Binding",
+      "maxLevel": 1,
+      "category": "armor",
+      "items": "Any wearable",
+      "description": "Once worn, the item cannot be taken off until it breaks or you die.",
+      "source": "Loot chests, fishing",
+      "treasure": true,
+      "curse": true,
+      "javaOnly": false,
+      "sprites": [
+        "helmet",
+        "chestplate",
+        "leggings",
+        "boots",
+        "elytra"
+      ]
+    },
+    {
+      "slug": "sharpness",
+      "name": "Sharpness",
+      "maxLevel": 5,
+      "category": "sword",
+      "items": "Sword, axe, spear",
+      "description": "Extra melee damage against everything. Exclusive with Smite and Bane.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "sword",
+        "axe",
+        "spear"
+      ]
+    },
+    {
+      "slug": "smite",
+      "name": "Smite",
+      "maxLevel": 5,
+      "category": "sword",
+      "items": "Sword, axe, mace, spear",
+      "description": "Bonus damage vs undead — zombies, skeletons, withers, phantoms.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "sword",
+        "axe",
+        "mace",
+        "spear"
+      ]
+    },
+    {
+      "slug": "bane_of_arthropods",
+      "name": "Bane of Arthropods",
+      "maxLevel": 5,
+      "category": "sword",
+      "items": "Sword, axe, mace, spear",
+      "description": "Bonus damage and Slowness vs spiders, bees, silverfish, endermites.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "sword",
+        "axe",
+        "mace",
+        "spear"
+      ]
+    },
+    {
+      "slug": "knockback",
+      "name": "Knockback",
+      "maxLevel": 2,
+      "category": "sword",
+      "items": "Sword, spear",
+      "description": "Knocks targets further back on hit.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "sword",
+        "spear"
+      ]
+    },
+    {
+      "slug": "fire_aspect",
+      "name": "Fire Aspect",
+      "maxLevel": 2,
+      "category": "sword",
+      "items": "Sword, mace, spear",
+      "description": "Sets targets on fire — cooks the drops of most food mobs.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "sword",
+        "mace",
+        "spear"
+      ]
+    },
+    {
+      "slug": "looting",
+      "name": "Looting",
+      "maxLevel": 3,
+      "category": "sword",
+      "items": "Sword, spear",
+      "description": "More mob drops and higher rare-drop odds per level.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "sword",
+        "spear"
+      ]
+    },
+    {
+      "slug": "sweeping_edge",
+      "name": "Sweeping Edge",
+      "maxLevel": 3,
+      "category": "sword",
+      "items": "Sword",
+      "description": "Increases sweep-attack damage against crowds.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": true,
+      "sprites": [
+        "sword"
+      ]
+    },
+    {
+      "slug": "lunge",
+      "name": "Lunge",
+      "maxLevel": 3,
+      "category": "spear",
+      "items": "Spear",
+      "description": "Jab attacks launch you forward — farther per level, much farther mid-air. Costs hunger and durability.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "spear"
+      ]
+    },
+    {
+      "slug": "density",
+      "name": "Density",
+      "maxLevel": 5,
+      "category": "mace",
+      "items": "Mace",
+      "description": "Smash attacks deal extra damage per block fallen. Exclusive with Breach.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "mace"
+      ]
+    },
+    {
+      "slug": "breach",
+      "name": "Breach",
+      "maxLevel": 4,
+      "category": "mace",
+      "items": "Mace",
+      "description": "Smash attacks ignore a chunk of the target’s armor.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "mace"
+      ]
+    },
+    {
+      "slug": "wind_burst",
+      "name": "Wind Burst",
+      "maxLevel": 3,
+      "category": "mace",
+      "items": "Mace",
+      "description": "Smash hits launch you back into the air — chain smash combos.",
+      "source": "Ominous vaults in trial chambers",
+      "treasure": true,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "mace"
+      ]
+    },
+    {
+      "slug": "efficiency",
+      "name": "Efficiency",
+      "maxLevel": 5,
+      "category": "tools",
+      "items": "Pickaxe, axe, shovel, hoe, shears",
+      "description": "Mine dramatically faster with the right tool.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "pickaxe",
+        "axe",
+        "shovel",
+        "hoe",
+        "shears"
+      ]
+    },
+    {
+      "slug": "silk_touch",
+      "name": "Silk Touch",
+      "maxLevel": 1,
+      "category": "tools",
+      "items": "Pickaxe, axe, shovel, hoe",
+      "description": "Blocks drop themselves — grass, glass, ores, ice. Exclusive with Fortune.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "pickaxe",
+        "axe",
+        "shovel",
+        "hoe"
+      ]
+    },
+    {
+      "slug": "fortune",
+      "name": "Fortune",
+      "maxLevel": 3,
+      "category": "tools",
+      "items": "Pickaxe, axe, shovel, hoe",
+      "description": "More drops from ores and crops — up to ×4 diamonds at level III.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "pickaxe",
+        "axe",
+        "shovel",
+        "hoe"
+      ]
+    },
+    {
+      "slug": "power",
+      "name": "Power",
+      "maxLevel": 5,
+      "category": "bow",
+      "items": "Bow",
+      "description": "Arrows deal up to 150% extra damage at level V.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "bow"
+      ]
+    },
+    {
+      "slug": "punch",
+      "name": "Punch",
+      "maxLevel": 2,
+      "category": "bow",
+      "items": "Bow",
+      "description": "Arrows knock targets further back.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "bow"
+      ]
+    },
+    {
+      "slug": "flame",
+      "name": "Flame",
+      "maxLevel": 1,
+      "category": "bow",
+      "items": "Bow",
+      "description": "Arrows set targets on fire.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "bow"
+      ]
+    },
+    {
+      "slug": "infinity",
+      "name": "Infinity",
+      "maxLevel": 1,
+      "category": "bow",
+      "items": "Bow",
+      "description": "Never consume arrows (you need just one). Exclusive with Mending.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "bow"
+      ]
+    },
+    {
+      "slug": "multishot",
+      "name": "Multishot",
+      "maxLevel": 1,
+      "category": "crossbow",
+      "items": "Crossbow",
+      "description": "Fires three projectiles for one ammo. Exclusive with Piercing.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "crossbow"
+      ]
+    },
+    {
+      "slug": "piercing",
+      "name": "Piercing",
+      "maxLevel": 4,
+      "category": "crossbow",
+      "items": "Crossbow",
+      "description": "Bolts pass through multiple targets — and shields.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "crossbow"
+      ]
+    },
+    {
+      "slug": "quick_charge",
+      "name": "Quick Charge",
+      "maxLevel": 3,
+      "category": "crossbow",
+      "items": "Crossbow",
+      "description": "Reload faster — level III matches a bow’s draw speed.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "crossbow"
+      ]
+    },
+    {
+      "slug": "loyalty",
+      "name": "Loyalty",
+      "maxLevel": 3,
+      "category": "trident",
+      "items": "Trident",
+      "description": "A thrown trident flies back to your hand. Exclusive with Riptide.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "trident"
+      ]
+    },
+    {
+      "slug": "impaling",
+      "name": "Impaling",
+      "maxLevel": 5,
+      "category": "trident",
+      "items": "Trident",
+      "description": "Bonus damage vs aquatic mobs — guardians, dolphins, drowned* (*Bedrock: anything in water).",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "trident"
+      ]
+    },
+    {
+      "slug": "riptide",
+      "name": "Riptide",
+      "maxLevel": 3,
+      "category": "trident",
+      "items": "Trident",
+      "description": "Throw yourself with the trident when wet — rain, water, or bubble columns.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "trident"
+      ]
+    },
+    {
+      "slug": "channeling",
+      "name": "Channeling",
+      "maxLevel": 1,
+      "category": "trident",
+      "items": "Trident",
+      "description": "Summons lightning on hit during thunderstorms.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "trident"
+      ]
+    },
+    {
+      "slug": "luck_of_the_sea",
+      "name": "Luck of the Sea",
+      "maxLevel": 3,
+      "category": "fishing",
+      "items": "Fishing rod",
+      "description": "Better odds of treasure catches — enchanted books, saddles, name tags.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "rod"
+      ]
+    },
+    {
+      "slug": "lure",
+      "name": "Lure",
+      "maxLevel": 3,
+      "category": "fishing",
+      "items": "Fishing rod",
+      "description": "Fish bite faster — 5 seconds sooner per level.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "rod"
+      ]
+    },
+    {
+      "slug": "unbreaking",
+      "name": "Unbreaking",
+      "maxLevel": 3,
+      "category": "universal",
+      "items": "Anything with durability",
+      "description": "Chance to not consume durability — tools last ~4× longer at III.",
+      "source": "Table, librarians, loot",
+      "treasure": false,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "sword",
+        "spear",
+        "pickaxe",
+        "axe",
+        "shovel",
+        "hoe",
+        "shears",
+        "bow",
+        "crossbow",
+        "trident",
+        "rod",
+        "mace",
+        "helmet",
+        "chestplate",
+        "leggings",
+        "boots",
+        "elytra",
+        "shield"
+      ]
+    },
+    {
+      "slug": "mending",
+      "name": "Mending",
+      "maxLevel": 1,
+      "category": "universal",
+      "items": "Anything with durability",
+      "description": "XP orbs repair the item instead of leveling you. Exclusive with Infinity.",
+      "source": "Fishing, librarians, loot chests",
+      "treasure": true,
+      "curse": false,
+      "javaOnly": false,
+      "sprites": [
+        "sword",
+        "spear",
+        "pickaxe",
+        "axe",
+        "shovel",
+        "hoe",
+        "shears",
+        "bow",
+        "crossbow",
+        "trident",
+        "rod",
+        "mace",
+        "helmet",
+        "chestplate",
+        "leggings",
+        "boots",
+        "elytra",
+        "shield"
+      ]
+    },
+    {
+      "slug": "curse_of_vanishing",
+      "name": "Curse of Vanishing",
+      "maxLevel": 1,
+      "category": "universal",
+      "items": "Anything",
+      "description": "The item disappears entirely when you die. No corpse run will save it.",
+      "source": "Loot chests, fishing",
+      "treasure": true,
+      "curse": true,
+      "javaOnly": false,
+      "sprites": [
+        "sword",
+        "spear",
+        "pickaxe",
+        "axe",
+        "shovel",
+        "hoe",
+        "shears",
+        "bow",
+        "crossbow",
+        "trident",
+        "rod",
+        "mace",
+        "helmet",
+        "chestplate",
+        "leggings",
+        "boots",
+        "elytra",
+        "shield",
+        "book"
+      ]
+    }
+  ]
+}

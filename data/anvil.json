@@ -1,0 +1,255 @@
+[
+  {
+    "title": "Sword",
+    "totalLevels": 44,
+    "sprite": "sword",
+    "order": [
+      "Sweeping Edge III",
+      "Looting III",
+      "Unbreaking III",
+      "Sharpness V",
+      "Mending",
+      "Fire Aspect II"
+    ]
+  },
+  {
+    "title": "Sword (+ Knockback)",
+    "totalLevels": 46,
+    "sprite": "sword",
+    "order": [
+      "Sweeping Edge III",
+      "Looting III",
+      "Unbreaking III",
+      "Sharpness V",
+      "Knockback II",
+      "Fire Aspect II",
+      "Mending"
+    ]
+  },
+  {
+    "title": "Spear (1.21.11)",
+    "totalLevels": null,
+    "sprite": "spear",
+    "order": [
+      "Lunge III",
+      "Looting III",
+      "Unbreaking III",
+      "Sharpness V",
+      "Mending",
+      "Fire Aspect II"
+    ]
+  },
+  {
+    "title": "Axe",
+    "totalLevels": 32,
+    "sprite": "axe",
+    "order": [
+      "Fortune III",
+      "Efficiency V",
+      "Unbreaking III",
+      "Sharpness V",
+      "Mending"
+    ]
+  },
+  {
+    "title": "Pickaxe",
+    "totalLevels": 23,
+    "sprite": "pickaxe",
+    "order": [
+      "Fortune III",
+      "Unbreaking III",
+      "Mending",
+      "Efficiency V"
+    ]
+  },
+  {
+    "title": "Shovel",
+    "totalLevels": 23,
+    "sprite": "shovel",
+    "order": [
+      "Fortune III",
+      "Unbreaking III",
+      "Mending",
+      "Efficiency V"
+    ]
+  },
+  {
+    "title": "Hoe",
+    "totalLevels": 23,
+    "sprite": "hoe",
+    "order": [
+      "Fortune III",
+      "Unbreaking III",
+      "Mending",
+      "Efficiency V"
+    ]
+  },
+  {
+    "title": "Silk Touch tools",
+    "totalLevels": 21,
+    "sprite": "pickaxe",
+    "order": [
+      "Efficiency V",
+      "Unbreaking III",
+      "Mending",
+      "Silk Touch"
+    ]
+  },
+  {
+    "title": "Helmet",
+    "totalLevels": 45,
+    "sprite": "helmet",
+    "order": [
+      "Thorns III",
+      "Respiration III",
+      "Unbreaking III",
+      "Protection IV",
+      "Mending",
+      "Aqua Affinity"
+    ]
+  },
+  {
+    "title": "Chestplate",
+    "totalLevels": 28,
+    "sprite": "chestplate",
+    "order": [
+      "Thorns III",
+      "Unbreaking III",
+      "Mending",
+      "Protection IV"
+    ]
+  },
+  {
+    "title": "Leggings",
+    "totalLevels": 28,
+    "sprite": "leggings",
+    "order": [
+      "Thorns III",
+      "Unbreaking III",
+      "Mending",
+      "Protection IV"
+    ]
+  },
+  {
+    "title": "Boots",
+    "totalLevels": 49,
+    "sprite": "boots",
+    "order": [
+      "Thorns III",
+      "Depth Strider III",
+      "Unbreaking III",
+      "Protection IV",
+      "Mending",
+      "Feather Falling IV"
+    ]
+  },
+  {
+    "title": "Bow (Infinity)",
+    "totalLevels": 29,
+    "sprite": "bow",
+    "order": [
+      "Power V",
+      "Infinity",
+      "Unbreaking III",
+      "Punch II",
+      "Flame"
+    ]
+  },
+  {
+    "title": "Bow (Mending)",
+    "totalLevels": 26,
+    "sprite": "bow",
+    "order": [
+      "Power V",
+      "Punch II",
+      "Flame",
+      "Unbreaking III",
+      "Mending"
+    ]
+  },
+  {
+    "title": "Crossbow",
+    "totalLevels": 19,
+    "sprite": "crossbow",
+    "order": [
+      "Piercing IV",
+      "Unbreaking III",
+      "Mending",
+      "Quick Charge III"
+    ]
+  },
+  {
+    "title": "Trident (Loyalty)",
+    "totalLevels": 33,
+    "sprite": "trident",
+    "order": [
+      "Impaling V",
+      "Channeling",
+      "Unbreaking III",
+      "Loyalty III",
+      "Mending"
+    ]
+  },
+  {
+    "title": "Trident (Riptide)",
+    "totalLevels": 38,
+    "sprite": "trident",
+    "order": [
+      "Impaling V",
+      "Unbreaking III",
+      "Mending",
+      "Riptide III"
+    ]
+  },
+  {
+    "title": "Fishing Rod",
+    "totalLevels": 24,
+    "sprite": "rod",
+    "order": [
+      "Luck of the Sea III",
+      "Lure III",
+      "Unbreaking III",
+      "Mending"
+    ]
+  },
+  {
+    "title": "Shears",
+    "totalLevels": 14,
+    "sprite": "shears",
+    "order": [
+      "Efficiency V",
+      "Unbreaking III",
+      "Mending"
+    ]
+  },
+  {
+    "title": "Elytra",
+    "totalLevels": 6,
+    "sprite": "elytra",
+    "order": [
+      "Unbreaking III",
+      "Mending"
+    ]
+  },
+  {
+    "title": "Shield",
+    "totalLevels": 6,
+    "sprite": "shield",
+    "order": [
+      "Unbreaking III",
+      "Mending"
+    ]
+  },
+  {
+    "title": "Mace (1.21)",
+    "totalLevels": null,
+    "sprite": "mace",
+    "order": [
+      "Density V or Breach IV",
+      "Wind Burst III",
+      "Unbreaking III",
+      "Mending",
+      "Fire Aspect II"
+    ]
+  }
+]

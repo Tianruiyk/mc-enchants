@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minecraft Enchants</title>
+<meta name="description" content="Every Minecraft: Java Edition enchantment in one place — all 43, updated for Java 26.2 (Chaos Cubed), plus the optimal anvil combine order.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23161616'/%3E%3Crect x='2' y='1' width='12' height='5' fill='%237fb238'/%3E%3Crect x='2' y='6' width='12' height='9' fill='%23795c3a'/%3E%3Crect x='4' y='8' width='2' height='2' fill='%23593d29'/%3E%3Crect x='9' y='11' width='2' height='2' fill='%23966c4a'/%3E%3Crect x='6' y='6' width='2' height='1' fill='%23593d29'/%3E%3C/svg%3E">
+<script>
+// apply saved theme (or ?theme= override) before first paint to avoid a flash
+{
+  const urlTheme = new URLSearchParams(location.search).get('theme');
+  const theme = urlTheme ?? localStorage.getItem('mc-theme');
+  if (theme === 'light') document.documentElement.classList.add('light');
+}
+// always open at the top (video iframes can yank scroll on load, and browsers
+// restore stale scroll positions on reload)
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('load', () => {
+  if (!location.hash) window.scrollTo(0, 0);
+});
+</script>
+<link rel="stylesheet" href="/css/tw.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #161616; }
+  ::selection { background: #3c8527; color: #fff; }
+
+  .top-bg {
+    background:
+      radial-gradient(1000px 380px at 70% -10%, rgba(156, 89, 209, 0.10), transparent 62%),
+      radial-gradient(800px 320px at 15% -8%, rgba(52, 94, 195, 0.09), transparent 60%),
+      #161616;
+  }
+  .book-bg {
+    background:
+      radial-gradient(900px 420px at 50% 45%, rgba(156, 89, 209, 0.16), transparent 62%),
+      radial-gradient(700px 380px at 15% 90%, rgba(52, 94, 195, 0.12), transparent 60%),
+      #121212;
+  }
+  .grain { position: relative; }
+  .grain::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .heading-px {
+    font-family: 'Silkscreen', monospace;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    text-shadow: 0 3px 0 rgba(0,0,0,0.45);
+  }
+
+  .btn-mc {
+    border: 2px solid #3c8527;
+    color: #fff;
+    background: rgba(60, 133, 39, 0.08);
+    transition: background-color 150ms ease, transform 150ms cubic-bezier(.2,1.4,.4,1);
+  }
+  .btn-mc:hover { background: #3c8527; }
+  .btn-mc:active { transform: translateY(1px); }
+  .btn-mc:focus-visible, .tab:focus-visible, a:focus-visible, input:focus-visible {
+    outline: 2px solid #5fd75f; outline-offset: 2px;
+  }
+
+  .tab {
+    border: 2px solid #3a3a38;
+    color: #b1b1b1;
+    transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+  }
+  .tab:hover { border-color: #5b5b58; color: #fff; }
+  .tab[aria-pressed="true"] { border-color: #3c8527; background: rgba(60,133,39,0.16); color: #fff; }
+
+  .ecard { background: #1e1e1f; border: 2px solid #2c2c2b; transition: transform 160ms cubic-bezier(.2,1.2,.4,1), border-color 160ms ease; }
+  .ecard:hover { transform: translateY(-3px); border-color: #4a4a47; }
+  .ecard:hover .glint { opacity: 1; }
+  .ecard:hover .aura { animation-duration: 1.6s; }
+  .ecard:hover .mc-tip { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+
+  /* Inventory-slot art area */
+  .slot {
+    background:
+      radial-gradient(120% 90% at 50% 8%, var(--tint, rgba(156,89,209,0.24)), transparent 70%),
+      #101010;
+    border-top: 2px solid #060606;
+    border-left: 2px solid #060606;
+    border-right: 2px solid #3f3f3f;
+    border-bottom: 2px solid #3f3f3f;
+    box-shadow: inset 0 0 26px rgba(0,0,0,0.55);
+    overflow: hidden;
+  }
+
+  /* Enchanted item: purple glow like the in-game glint */
+  .item-svg { filter: drop-shadow(0 0 9px rgba(167,103,224,0.55)) drop-shadow(0 4px 10px rgba(0,0,0,0.6)); }
+
+  /* Pulsing enchant aura behind items */
+  .aura {
+    position: absolute; inset: 8%;
+    background: radial-gradient(closest-side, rgba(167,103,224,0.34), rgba(167,103,224,0.10) 55%, transparent 72%);
+    animation: aura-pulse 3.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes aura-pulse {
+    0%, 100% { opacity: 0.55; transform: scale(0.92); }
+    50% { opacity: 1; transform: scale(1.06); }
+  }
+
+  /* Glint sweep — always faintly on, stronger on hover (like the moving purple sheen in-game) */
+  .glint {
+    opacity: 0.45; transition: opacity 250ms ease;
+    background: linear-gradient(115deg, transparent 30%, rgba(199,146,255,0.32) 46%, rgba(255,255,255,0.20) 50%, rgba(199,146,255,0.32) 54%, transparent 70%);
+    background-size: 250% 250%;
+    animation: glint-sweep 2.6s linear infinite;
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+  @keyframes glint-sweep {
+    0% { background-position: 120% 120%; }
+    100% { background-position: -40% -40%; }
+  }
+
+  /* Twinkling enchant sparkles */
+  .spark {
+    position: absolute; width: 4px; height: 4px; background: #c792ff;
+    animation: twinkle 2.8s ease-in-out infinite;
+    opacity: 0;
+  }
+  .spark.s-white { background: #eadcff; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.4); }
+    45% { opacity: 1; transform: scale(1); }
+    60% { opacity: 0.6; transform: scale(0.8); }
+  }
+
+  /* In-game tooltip (matches the Diamond Sword screenshot) */
+  .mc-tip {
+    position: absolute; left: 50%; bottom: calc(100% + 8px);
+    transform: translate(-50%, 4px);
+    opacity: 0; pointer-events: none;
+    transition: opacity 140ms ease, transform 140ms ease;
+    width: max-content; max-width: 260px;
+    background: rgba(16, 0, 16, 0.96);
+    border: 2px solid #2d0a63;
+    box-shadow: 0 0 0 2px rgba(16,0,16,0.96), 0 10px 24px rgba(0,0,0,0.6);
+    font-family: 'VT323', monospace;
+    font-size: 19px; line-height: 1.15;
+    padding: 8px 10px;
+    z-index: 30;
+  }
+  .mc-tip .t-name { color: #55ffff; }
+  .mc-tip .t-gray { color: #aaaaaa; }
+  .mc-tip .t-dark { color: #555555; }
+  .mc-tip .t-gold { color: #ffaa00; }
+  .mc-tip .t-red  { color: #ff5555; }
+  .mc-tip .t-blue { color: #7a7aff; }
+  /* card description fades in after hovering 1.2s */
+  .ecard .e-desc { opacity: 0; transform: translateY(4px); transition: opacity 300ms ease, transform 300ms ease; }
+  .ecard.desc-show .e-desc { opacity: 1; transform: translateY(0); }
+
+  /* full details revealed after hovering 1.8s */
+  .mc-tip .t-more { display: none; margin-top: 6px; padding-top: 6px; border-top: 1px solid #2d0a63; }
+  .ecard.tip-full .mc-tip { max-width: 300px; }
+  .ecard.tip-full .mc-tip .t-more { display: block; }
+  .ecard.tip-full .mc-tip .tip-hint { display: none; }
+
+  .floaty { animation: floaty 5s ease-in-out infinite; }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+  .rune { position: absolute; font-family: 'VT323', monospace; color: rgba(199,146,255,0.55); animation: rune-rise 7s linear infinite; opacity: 0; }
+  @keyframes rune-rise {
+    0% { transform: translateY(22px); opacity: 0; }
+    18% { opacity: 1; }
+    78% { opacity: 0.85; }
+    100% { transform: translateY(-72px); opacity: 0; }
+  }
+
+  /* Big soft glow ring for the book showcase */
+  .glow-ring {
+    position: absolute; inset: -18%;
+    background: radial-gradient(closest-side, rgba(167,103,224,0.42), rgba(94,54,150,0.16) 55%, transparent 75%);
+    animation: aura-pulse 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .badge { font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 0.04em; }
+
+  .order-row { border-bottom: 1px solid #2c2c2b; }
+  .order-row:last-child { border-bottom: 0; }
+  .lvl-chip { font-family: 'Silkscreen', monospace; background: #101010; border: 2px solid #2d0a63; color: #c792ff; }
+
+  .nav-link { transition: color 140ms ease; }
+  .nav-link:hover { color: #5fd75f; }
+
+  svg.px { shape-rendering: crispEdges; }
+
+  /* Theme toggle button */
+  .theme-btn {
+    border: 2px solid #3a3a38;
+    padding: 7px 9px;
+    line-height: 0;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+  .theme-btn:hover { border-color: #5b5b58; }
+  .theme-btn:focus-visible { outline: 2px solid #5fd75f; outline-offset: 2px; }
+
+  body, header, footer, .ecard, .tab, .theme-btn, #search {
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+
+  /* ============ LIGHT MODE — classic inventory-GUI grays on parchment ============ */
+  html.light body { background: #efece3; color: #1e1e1f; }
+  html.light .top-bg {
+    background:
+      radial-gradient(1000px 380px at 70% -10%, rgba(156, 89, 209, 0.10), transparent 62%),
+      radial-gradient(800px 320px at 15% -8%, rgba(60, 133, 39, 0.08), transparent 60%),
+      #efece3;
+  }
+  html.light .book-bg {
+    background:
+      radial-gradient(900px 420px at 50% 45%, rgba(156, 89, 209, 0.14), transparent 62%),
+      radial-gradient(700px 380px at 15% 90%, rgba(60, 133, 39, 0.08), transparent 60%),
+      #e7e3d6;
+  }
+  html.light header { background: rgba(250, 248, 242, 0.95); border-bottom-color: #d8d4c8; }
+  html.light footer { background: #e3dfd2; }
+  html.light .nav-link { color: #1e1e1f; }
+  html.light .nav-link:hover { color: #2e7a1f; }
+  html.light .heading-px { text-shadow: 0 2px 0 rgba(0,0,0,0.10); }
+  html.light .btn-mc { color: #1e1e1f; background: rgba(60,133,39,0.06); }
+  html.light .btn-mc:hover { background: #3c8527; color: #fff; }
+  html.light .tab { border-color: #d0ccc0; color: #5b5b56; }
+  html.light .tab:hover { border-color: #8a867a; color: #1e1e1f; }
+  html.light .tab[aria-pressed="true"] { border-color: #3c8527; background: rgba(60,133,39,0.12); color: #1e1e1f; }
+  html.light #search { background: #ffffff; color: #1e1e1f; border-color: #d0ccc0; }
+  html.light #search::placeholder { color: #8a867a; }
+  html.light .ecard { background: #faf8f2; border-color: #e0dccf; }
+  html.light .ecard:hover { border-color: #c4bfae; }
+  html.light .order-row { border-bottom-color: #e6e2d4; }
+  html.light .border-line, html.light .border-2.border-line { border-color: #d0ccc0; }
+  html.light [class*="text-fog"] { color: #5b5b56; }
+  html.light [class*="text-grassbright"] { color: #2e7a1f; }
+  html.light [class*="text-gilded"] { color: #9a7514; }
+  html.light [class*="border-line/60"] { border-color: #dcd8ca; }
+  html.light .theme-btn { border-color: #d0ccc0; }
+  html.light .theme-btn:hover { border-color: #8a867a; }
+  /* the item slot flips to the classic light GUI: gray well with beveled edges */
+  html.light .slot {
+    background:
+      radial-gradient(120% 90% at 50% 8%, var(--tint, rgba(156,89,209,0.24)), transparent 70%),
+      #8b8b8b;
+    border-top-color: #373737;
+    border-left-color: #373737;
+    border-right-color: #ffffff;
+    border-bottom-color: #ffffff;
+    box-shadow: inset 0 0 22px rgba(0,0,0,0.22);
+  }
+  html.light .aura {
+    background: radial-gradient(closest-side, rgba(120,40,190,0.30), rgba(120,40,190,0.10) 55%, transparent 72%);
+  }
+  html.light .rune { color: rgba(110, 50, 180, 0.55); }
+  html.light .slot .badge:not(:empty) { background: rgba(16, 0, 16, 0.66); padding: 2px 5px; }
+  html.light .slot [class*="text-gilded"] { color: #f5d95c; }
+  html.light .slot .text-\[\#ff5555\] { color: #ff5555; }
+  html.light .glow-ring {
+    background: radial-gradient(closest-side, rgba(140,70,210,0.30), rgba(140,70,210,0.12) 55%, transparent 75%);
+  }
+</style>
+</head>
+<body class="font-sans text-white antialiased">
+
+<!-- ============ NAV ============ -->
+<header class="sticky top-0 z-50 bg-panel/95 backdrop-blur-sm border-b border-black/60">
+  <div class="max-w-7xl mx-auto px-5 h-[72px] flex items-center gap-8">
+    <a href="#top" class="flex items-center gap-3 shrink-0" aria-label="Home">
+      <span data-sprite="grass" data-size="36" class="leading-none" aria-hidden="true"></span>
+      <span class="font-pixel font-bold text-lg leading-none tracking-tight">MINECRAFT ENCHANTS</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-[13px] font-bold uppercase tracking-[0.08em] text-white">
+      <a class="nav-link" href="#anvil">Anvil Order</a>
+      <a class="nav-link" href="#enchantments">Enchantments</a>
+      <a class="nav-link" href="#books">Books</a>
+      <a class="nav-link" href="#basics">How It Works</a>
+      <a class="nav-link" href="#videos">Videos</a>
+    </nav>
+    <div class="ml-auto flex items-center gap-4">
+      <span class="hidden sm:inline badge text-fog border border-line px-2 py-1">JAVA 26.2</span>
+      <button id="themeToggle" class="theme-btn" aria-label="Switch to light mode" title="Toggle light / dark mode"></button>
+      <a href="#enchantments" class="btn-mc font-bold uppercase text-[13px] tracking-[0.08em] px-5 py-2.5">Browse All 43</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ ANVIL ORDER (first) ============ -->
+<section id="anvil" class="top-bg grain">
+  <div class="max-w-7xl mx-auto px-5 pt-14 md:pt-20 pb-16 md:pb-24">
+    <h2 class="heading-px text-center text-[28px] md:text-[40px] mb-3">Optimal Anvil Order</h2>
+    <p class="text-center text-fog max-w-3xl mx-auto leading-[1.7] mb-12">
+      Anvil costs grow every time an item is worked, so <em>order matters</em>. Combine books with each other first (pair up, then pair the pairs), and put the expensive result onto the gear last. The loadouts below follow the community-verified cheapest order — total cost in the purple chip.
+    </p>
+    <div id="anvilGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+    <p class="text-center text-fog/70 text-sm mt-10">Order compiled by Deego, based on BKraker’s optimal anvil math. Levels assume fresh Unbreaking-included books at a village librarian’s prices.</p>
+  </div>
+</section>
+
+<!-- ============ ENCHANTMENTS ============ -->
+<main id="enchantments" class="border-t border-line/60">
+  <div class="max-w-7xl mx-auto px-5 pt-14 md:pt-20 pb-16">
+    <p class="badge text-grassbright text-center mb-3">UPDATED FOR CHAOS CUBED · JAVA 26.2 · ALL 43</p>
+    <h1 class="heading-px text-center text-[28px] md:text-[42px] mb-4">All Enchantments</h1>
+    <p class="text-center text-fog max-w-2xl mx-auto leading-[1.7] mb-10">Every enchantment in Minecraft: Java Edition 26.2, on the gear it belongs to — including Lunge for the new spear. Click a category or search by name — and hover any card for its in-game tooltip.</p>
+
+    <div class="flex flex-col gap-4 mb-10">
+      <div class="flex flex-wrap justify-center gap-2" id="tabs" role="group" aria-label="Filter by category"></div>
+      <div class="flex justify-center">
+        <input id="search" type="search" placeholder="Search enchantments… (try “mending”)"
+          class="w-full max-w-md bg-panel border-2 border-line px-4 py-3 text-white placeholder-fog/70 focus:border-grass focus:outline-none"
+          aria-label="Search enchantments">
+      </div>
+    </div>
+
+    <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    <p id="empty" class="hidden text-center text-fog py-16 font-mono8 text-2xl">No enchantments found. The librarian shrugs.</p>
+  </div>
+</main>
+
+<!-- ============ ENCHANTED BOOKS (moved down, big glow) ============ -->
+<section id="books" class="book-bg grain relative overflow-hidden border-t border-line/60">
+  <div class="max-w-7xl mx-auto px-5 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center relative">
+    <div class="relative h-[300px] md:h-[400px] flex items-center justify-center order-2 md:order-1" aria-hidden="true">
+      <div class="glow-ring"></div>
+      <span class="rune text-2xl" style="left:16%; top:50%; animation-delay:0s;">ᔑ</span>
+      <span class="rune text-xl"  style="left:28%; top:66%; animation-delay:1.6s;">∷</span>
+      <span class="rune text-3xl" style="left:72%; top:56%; animation-delay:0.8s;">⍊</span>
+      <span class="rune text-xl"  style="left:82%; top:38%; animation-delay:2.4s;">⌇</span>
+      <span class="rune text-2xl" style="left:58%; top:74%; animation-delay:3.2s;">ᒲ</span>
+      <span class="rune text-xl"  style="left:40%; top:34%; animation-delay:4.1s;">⚍</span>
+      <span class="rune text-2xl" style="left:50%; top:20%; animation-delay:5s;">∴</span>
+      <div class="floaty relative">
+        <div id="bigBook"></div>
+        <div class="glint absolute inset-4" style="opacity:1;"></div>
+        <span class="spark" style="left:-14px; top:30%; animation-delay:.3s;"></span>
+        <span class="spark s-white" style="right:-10px; top:18%; animation-delay:1.4s;"></span>
+        <span class="spark" style="right:-18px; bottom:22%; animation-delay:2.2s;"></span>
+        <span class="spark s-white" style="left:-8px; bottom:10%; animation-delay:.9s;"></span>
+      </div>
+    </div>
+    <div class="relative z-10 order-1 md:order-2">
+      <p class="badge text-gilded mb-3">TREASURE IN PAPER FORM</p>
+      <h2 class="heading-px text-[26px] md:text-[34px] leading-[1.15] mb-4">The Enchanted Book</h2>
+      <p class="text-fog leading-[1.7] mb-4">Any enchantment can live on a book — and books are how you get the good stuff exactly where you want it. Fish them up, trade emeralds to a librarian, raid a stronghold library, or crack an ominous vault.</p>
+      <p class="text-fog leading-[1.7] mb-6">Slap a book on your gear with an anvil. Books are also the <em>cheap</em> way to combine: two books merge for less XP than two tools ever will. Pair up books first, then apply the finished result in one hit.</p>
+      <a href="#anvil" class="btn-mc inline-block font-bold uppercase text-[13px] tracking-[0.08em] px-6 py-3">See the cheapest order</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="basics" class="border-t border-line/60">
+  <div class="max-w-7xl mx-auto px-5 py-16 md:py-24">
+    <h2 class="heading-px text-center text-[28px] md:text-[40px] mb-12">Three Ways to Enchant</h2>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="ecard p-7">
+        <div class="slot relative h-36 mb-5 flex items-center justify-center" style="--tint: rgba(52,94,195,0.3);">
+          <div class="aura"></div>
+          <div data-sprite="table" data-size="84"></div>
+          <div class="glint absolute inset-0"></div>
+        </div>
+        <h3 class="text-xl font-bold mb-2">Enchanting Table</h3>
+        <p class="text-fog leading-[1.7]">Spend XP and lapis lazuli for randomized enchantments. Surround the table with 15 bookshelves for level-30 rolls. No treasure enchantments here.</p>
+      </div>
+      <div class="ecard p-7">
+        <div class="slot relative h-36 mb-5 flex items-center justify-center" style="--tint: rgba(120,120,120,0.28);">
+          <div data-sprite="anvil" data-size="84"></div>
+        </div>
+        <h3 class="text-xl font-bold mb-2">Anvil + Books</h3>
+        <p class="text-fog leading-[1.7]">Combine enchanted books onto gear, merge two enchanted items, or stack levels (Sharpness IV + Sharpness IV = V). Costs rise steeply with each prior work — see the order guide above.</p>
+      </div>
+      <div class="ecard p-7">
+        <div class="slot relative h-36 mb-5 flex items-center justify-center" style="--tint: rgba(23,201,92,0.22);">
+          <div data-sprite="emerald" data-size="84"></div>
+        </div>
+        <h3 class="text-xl font-bold mb-2">Villagers & Loot</h3>
+        <p class="text-fog leading-[1.7]">Librarians sell any non-treasure book. Treasure enchantments — Mending, Frost Walker, Soul Speed, Swift Sneak, Wind Burst — come only from loot chests, fishing, trading, or vaults.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXTRA INFORMATION ============ -->
+<section id="videos" class="border-t border-line/60">
+  <div class="max-w-7xl mx-auto px-5 py-16 md:py-24">
+    <h2 class="heading-px text-center text-[28px] md:text-[40px] mb-3">Extra Information</h2>
+    <p class="text-center text-fog max-w-2xl mx-auto leading-[1.7] mb-12">Want to go deeper? These community guides cover enchanting strategy, anvil mechanics, and the best builds per item — plus the wiki pages worth bookmarking.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 mb-12">
+      <div class="ecard p-4 flex flex-col">
+        <div class="aspect-video mb-4 bg-black">
+          <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/2zKYCFQlwww" title="The Ultimate Minecraft 1.21 Enchanting Guide" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <h3 class="font-bold leading-snug mb-1">The Ultimate Enchanting Guide — Anvil, Enchants &amp; Table Explained</h3>
+        <p class="text-sm text-fog">Eyecraftmc</p>
+      </div>
+      <div class="ecard p-4 flex flex-col">
+        <div class="aspect-video mb-4 bg-black">
+          <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/7wAJhE0zfkQ" title="Ultimate Enchanting Guide Minecraft 1.21/26.2+" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <h3 class="font-bold leading-snug mb-1">Ultimate Enchanting Guide — Minecraft 1.21 / 26.2+</h3>
+        <p class="text-sm text-fog">BlazedMC</p>
+      </div>
+      <div class="ecard p-4 flex flex-col">
+        <div class="aspect-video mb-4 bg-black">
+          <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/yucggU0rG8o" title="Best Enchantments For All Armor and Items in Minecraft" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <h3 class="font-bold leading-snug mb-1">Best Enchantments for All Armor and Items</h3>
+        <p class="text-sm text-fog">Shulkercraft</p>
+      </div>
+      <div class="ecard p-4 flex flex-col">
+        <div class="aspect-video mb-4 bg-black">
+          <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/KN4QvuDVPy0" title="Every Enchantment Explained (Ultimate Guide)" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <h3 class="font-bold leading-snug mb-1">Every Enchantment Explained</h3>
+        <p class="text-sm text-fog">ReytGood</p>
+      </div>
+      <div class="ecard p-4 flex flex-col">
+        <a href="https://www.youtube.com/watch?v=lCzGIJ8LzDQ" target="_blank" rel="noopener" class="relative block aspect-video mb-4 bg-black group" aria-label="Watch on YouTube: Anvil Enchanting Done Right">
+          <img class="w-full h-full object-cover" src="https://img.youtube.com/vi/lCzGIJ8LzDQ/hqdefault.jpg" alt="Video thumbnail" loading="lazy">
+          <span class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></span>
+          <span class="absolute inset-0 flex items-center justify-center">
+            <span class="btn-mc font-bold uppercase text-[12px] tracking-[0.08em] px-4 py-2 group-hover:bg-grass transition-colors">▶ Watch on YouTube</span>
+          </span>
+        </a>
+        <h3 class="font-bold leading-snug mb-1">Anvil Enchanting Done Right — Avoiding “Too Expensive”</h3>
+        <p class="text-sm text-fog">Sword, pickaxe &amp; bow walkthroughs · embedding disabled by the creator</p>
+      </div>
+      <div class="ecard p-6 flex flex-col justify-center">
+        <h3 class="font-bold text-lg mb-3">Bookmark the wiki</h3>
+        <ul class="text-fog leading-[1.9]">
+          <li><a class="text-grassbright hover:underline" href="https://minecraft.wiki/w/Enchanting" target="_blank" rel="noopener">Enchanting — full mechanics</a></li>
+          <li><a class="text-grassbright hover:underline" href="https://minecraft.wiki/w/Anvil_mechanics" target="_blank" rel="noopener">Anvil mechanics — cost math</a></li>
+          <li><a class="text-grassbright hover:underline" href="https://minecraft.wiki/w/Enchanting_mechanics" target="_blank" rel="noopener">Enchanting table probabilities</a></li>
+          <li><a class="text-grassbright hover:underline" href="https://minecraft.wiki/w/Lunge" target="_blank" rel="noopener">Lunge &amp; the new spear</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="text-center text-fog/70 text-sm">Videos are embedded from YouTube and belong to their creators.</p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-[#0f0f0f] border-t border-line/60">
+  <div class="max-w-7xl mx-auto px-5 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-10 mb-10">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <span data-sprite="grass" data-size="28" class="leading-none" aria-hidden="true"></span>
+          <span class="font-pixel font-bold">MINECRAFT ENCHANTS</span>
+        </div>
+        <p class="text-fog/70 text-sm leading-[1.7]">
+          A fan-made reference for Minecraft: Java Edition 26.2 (Chaos Cubed). Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+        </p>
+      </div>
+      <div>
+        <h3 class="badge text-fog mb-4">OFFICIAL SOURCES</h3>
+        <ul class="text-sm text-fog/80 leading-[2]">
+          <li><a class="hover:text-grassbright transition-colors" href="https://www.minecraft.net" target="_blank" rel="noopener">Minecraft.net</a> <span class="text-fog/50">(official site)</span></li>
+          <li><a class="hover:text-grassbright transition-colors" href="https://help.minecraft.net/hc/en-us/articles/360058730912-Minecraft-List-of-Enchantments" target="_blank" rel="noopener">Official List of Enchantments</a> <span class="text-fog/50">(help.minecraft.net)</span></li>
+          <li><a class="hover:text-grassbright transition-colors" href="https://www.minecraft.net/en-us/updates" target="_blank" rel="noopener">Game drops &amp; updates hub</a></li>
+          <li><a class="hover:text-grassbright transition-colors" href="https://feedback.minecraft.net/hc/en-us/sections/360001186971-Release-Changelogs" target="_blank" rel="noopener">Release changelogs</a> <span class="text-fog/50">(feedback.minecraft.net)</span></li>
+          <li><a class="hover:text-grassbright transition-colors" href="https://www.minecraft.net/en-us/article/minecraft-snapshot-25w43a" target="_blank" rel="noopener">Snapshot notes — spear &amp; Lunge</a></li>
+          <li><a class="hover:text-grassbright transition-colors" href="https://www.minecraft.net/en-us/download" target="_blank" rel="noopener">Official launcher &amp; downloads</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="badge text-fog mb-4">COMMUNITY SOURCES</h3>
+        <ul class="text-sm text-fog/80 leading-[2]">
+          <li><a class="hover:text-grassbright transition-colors" href="https://minecraft.wiki/w/Enchanting" target="_blank" rel="noopener">Minecraft Wiki — Enchanting</a> <span class="text-fog/50">(all enchantment data)</span></li>
+          <li><a class="hover:text-grassbright transition-colors" href="https://minecraft.wiki/w/Anvil_mechanics" target="_blank" rel="noopener">Minecraft Wiki — Anvil mechanics</a></li>
+          <li><a class="hover:text-grassbright transition-colors" href="https://minecraft.wiki/w/Lunge" target="_blank" rel="noopener">Minecraft Wiki — Lunge &amp; the spear</a></li>
+          <li><a class="hover:text-grassbright transition-colors" href="https://minecraft.wiki/w/Java_Edition_26.2" target="_blank" rel="noopener">Minecraft Wiki — Java Edition 26.2</a></li>
+          <li><a class="hover:text-grassbright transition-colors" href="https://www.reddit.com/r/Minecraft/comments/pd9pfw/optimal_enchant_order_for_anvils_i_compiled_this/" target="_blank" rel="noopener">Optimal anvil order chart</a> <span class="text-fog/50">by Deego, after BKraker</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="badge text-fog mb-4">ART &amp; DESIGN CREDITS</h3>
+        <ul class="text-sm text-fog/80 leading-[2]">
+          <li>Item pixel art transcribed from <a class="hover:text-grassbright transition-colors" href="https://github.com/misode/mcmeta" target="_blank" rel="noopener">vanilla game textures (misode/mcmeta mirror)</a></li>
+          <li>Block renders after <a class="hover:text-grassbright transition-colors" href="https://minecraft.wiki" target="_blank" rel="noopener">Minecraft Wiki sprites</a></li>
+          <li>Layout inspired by <a class="hover:text-grassbright transition-colors" href="https://www.minecraft.net" target="_blank" rel="noopener">minecraft.net</a></li>
+          <li>Textures © Mojang / Microsoft — used here as a non-commercial fan reference</li>
+          <li>Embedded videos belong to their YouTube creators</li>
+        </ul>
+      </div>
+    </div>
+    <p class="text-fog/50 text-xs leading-[1.7] border-t border-line/40 pt-6">
+      “Minecraft” is a trademark of Mojang Synergies AB. Data current as of Java Edition 26.2 — spot something outdated? The wiki links above are the source of truth.
+      <span id="siteStats" class="block mt-2 font-mono8 text-base text-fog/60"></span>
+    </p>
+  </div>
+</footer>
+
+<script defer src="/js/sprites.js"></script>
+<script defer src="/js/app.js"></script>
+</body>
+</html>
